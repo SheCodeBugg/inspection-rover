@@ -36,3 +36,4 @@
 - Milestone: stop before an obstacle at 20 cm
 
 Photos/video: 
+![HC-SR04 wired to UNO R4](2026-12-20-ultrasonic-wiring.jpg) 
