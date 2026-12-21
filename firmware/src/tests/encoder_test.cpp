@@ -16,7 +16,7 @@ volatile unsigned long lastLeftUs = 0;
 volatile unsigned long lastRightUs = 0;
 
 // Ignore edges closer than this — cheap sensors can "chatter" on one slot.
-constexpr unsigned long DEBOUNCE_US = 800;
+constexpr unsigned long DEBOUNCE_US = 5000;
 
 void onLeft() {
   const unsigned long now = micros();
