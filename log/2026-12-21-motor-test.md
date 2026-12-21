@@ -23,3 +23,5 @@
 - encoder bracket in Fusion, mounting plate, and the stop-before-obstacle milestone.
 
 Photos/video: 
+
+![Motor test](2026-12-21-motor-test.gif) 
