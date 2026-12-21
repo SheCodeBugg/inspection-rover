@@ -45,3 +45,4 @@
 
 Photos/video: 
 ![HC-SR04 wired to UNO R4](2026-12-20-ultrasonic-wiring.jpg) 
+![Assembled chassis](2026-12-21-chassis-assembled.jpg) 
