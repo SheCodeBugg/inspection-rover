@@ -2,7 +2,7 @@
 
 An autonomous rover that patrols a mock server-rack aisle, finds overheating or alarming equipment, alerts a phone, and blocks the wireless attacks that worked on its first version.
 
-> **Status:** Stage 0 – Planning. Stage 1 parts ordered Nov 23, 2026; build starts Dec 21. Follow progress in [`/log`](log/).
+> **Status:** Stage 1 – Building. Chassis assembled; ultrasonic, encoder, and motor tests done. Follow progress in [`/log`](log/).
 
 ## The problem
 
