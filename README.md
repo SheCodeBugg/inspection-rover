@@ -4,6 +4,10 @@ An autonomous rover that patrols a mock server-rack aisle, finds overheating or 
 
 > **Status:** Stage 1 – Building. Chassis assembled; ultrasonic, encoder, and motor tests done. Follow progress in [`/log`](log/).
 
+![Motor test: both wheels running forward, backward, and through speed ramps](log/2026-12-21-motor-test.gif)
+
+*First motor test, Dec 21, 2026 ([log](log/2026-12-21-motor-test.md))*
+
 ## The problem
 
 Data centers, warehouses and factories rely on people walking routes to spot failing equipment. Robots are starting to do those patrols — but connected robots can be hijacked. This project builds an inspection rover that **finds faults on its own** and **can't be taken over** with spoofed or replayed commands.
@@ -42,6 +46,21 @@ Full diagram and notes: [`docs/system-diagram.md`](docs/system-diagram.md)
 | 4 – Attack + secure | Aug 23 – Nov 20, 2027 | Attack v1, secure v2, prove it | `v1.0` |
 | 5 – Showcase | Nov 21 – Dec 31, 2027 | Demo video, final write-up | — |
 
+### Progress
+
+- [x] **Stage 0 – Planning**
+- [ ] **Stage 1 – Driving robot**
+  - [x] Chassis assembled
+  - [x] Ultrasonic sensor tested against a ruler
+  - [x] Both motors tested forward, backward, and through speed ramps
+  - [ ] Encoders mounted and counting correctly (reading about 40 counts/turn, expected 20)
+  - [ ] Stops before obstacles
+  - [ ] Drives straight with PID
+- [ ] **Stage 2 – Patrol + sensing**
+- [ ] **Stage 3 – Camera + alerts**
+- [ ] **Stage 4 – Attack + secure**
+- [ ] **Stage 5 – Showcase**
+
 ## Results
 
 Filled in as each stage is tested. See [`docs/test-plan.md`](docs/test-plan.md) for how each is measured.
@@ -53,6 +72,15 @@ Filled in as each stage is tested. See [`docs/test-plan.md`](docs/test-plan.md) 
 | Detects planted warning LEDs | 90%+ of 50 trials | — |
 | Detection-to-phone-alert time | < 5 s | — |
 | Spoofed/replayed commands accepted (v2) | 0 of 20 | — |
+
+### Stage 1 part tests
+
+| Part | Measured | Source |
+| --- | --- | --- |
+| Ultrasonic sensor (HC-SR04), 4–8 in | Within 0.3 cm of a ruler | [Dec 20 log](log/2026-12-20-part-tests.md) |
+| Ultrasonic sensor (HC-SR04), 2–12 in | Within about 1 cm of a ruler (largest error 1.2 cm, at 12 in) | [Dec 20 log](log/2026-12-20-part-tests.md) |
+| Encoder (LM393), turned by hand | About 40 counts/turn, expected 20. Down from 46 after raising debounce to 5 ms; retest once mounted | [Dec 20 log](log/2026-12-20-part-tests.md) |
+| Motors (TB6612FNG) | Pass: forward, backward, speed ramps | [Dec 21 log](log/2026-12-21-motor-test.md) |
 
 ## Repository layout
 
