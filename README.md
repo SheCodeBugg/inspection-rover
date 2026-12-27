@@ -1,12 +1,12 @@
 # Secure Autonomous Inspection Rover
 
-An autonomous rover that patrols a mock server-rack aisle, finds overheating or alarming equipment, alerts a phone, and blocks the wireless attacks that worked on its first version.
-
-> **Status:** Stage 1 – Building. Chassis assembled; ultrasonic, encoder, and motor tests done. Follow progress in [`/log`](log/).
-
 ![Motor test: both wheels running forward, backward, and through speed ramps](log/2026-12-21-motor-test.gif)
 
 *First motor test, Dec 21, 2026 ([log](log/2026-12-21-motor-test.md))*
+
+An autonomous rover that patrols a mock server-rack aisle, finds overheating or alarming equipment, alerts a phone, and blocks the wireless attacks that worked on its first version.
+
+> **Status:** Stage 1 – Building. Chassis assembled; ultrasonic, encoder, and motor tests done. Follow progress in [`/log`](log/).
 
 ## The problem
 
@@ -61,6 +61,12 @@ Full diagram and notes: [`docs/system-diagram.md`](docs/system-diagram.md)
 - [ ] **Stage 4 – Attack + secure**
 - [ ] **Stage 5 – Showcase**
 
+## Stage 1 results so far
+
+- **Ultrasonic sensor:** within about 1 cm of a ruler from 5–30 cm, and within 0.3 cm from 10–20 cm, where the rover will stop ([data](log/2026-12-20-part-tests.md))
+- **Motors:** passed the forward, reverse, and speed ramp test ([log](log/2026-12-21-motor-test.md))
+- **Encoders:** debounce raised from 0.8 ms to 5 ms, which cut the count from about 46 to 40 per turn. The target is 20, so it's still over-counting; fix in progress ([data](log/2026-12-20-part-tests.md))
+
 ## Results
 
 Filled in as each stage is tested. See [`docs/test-plan.md`](docs/test-plan.md) for how each is measured.
@@ -73,19 +79,10 @@ Filled in as each stage is tested. See [`docs/test-plan.md`](docs/test-plan.md) 
 | Detection-to-phone-alert time | < 5 s | — |
 | Spoofed/replayed commands accepted (v2) | 0 of 20 | — |
 
-### Stage 1 part tests
-
-| Part | Measured | Source |
-| --- | --- | --- |
-| Ultrasonic sensor (HC-SR04), 4–8 in | Within 0.3 cm of a ruler | [Dec 20 log](log/2026-12-20-part-tests.md) |
-| Ultrasonic sensor (HC-SR04), 2–12 in | Within about 1 cm of a ruler (largest error 1.2 cm, at 12 in) | [Dec 20 log](log/2026-12-20-part-tests.md) |
-| Encoder (LM393), turned by hand | About 40 counts/turn, expected 20. Down from 46 after raising debounce to 5 ms; retest once mounted | [Dec 20 log](log/2026-12-20-part-tests.md) |
-| Motors (TB6612FNG) | Pass: forward, backward, speed ramps | [Dec 21 log](log/2026-12-21-motor-test.md) |
-
 ## Repository layout
 
 ```
-firmware/    Arduino UNO R4 WiFi code (C++, PlatformIO), incl. part test programs
+firmware/    Arduino UNO R4 WiFi code (C++), incl. part test programs
 vision/      Raspberry Pi camera + OpenCV code (Python)
 dashboard/   Dashboard and phone alerts
 hardware/    Parts list and wiring diagrams
@@ -95,24 +92,27 @@ log/         Dated build log
 
 ## Getting started (firmware)
 
-1. Install [VS Code](https://code.visualstudio.com/) and the [PlatformIO](https://platformio.org/) extension.
-2. Open the `firmware/` folder in VS Code.
-3. Copy `firmware/include/secrets.example.h` to `firmware/include/secrets.h` and fill in your Wi-Fi details. **`secrets.h` is git-ignored — never commit real passwords or keys.**
-4. Plug in the Arduino UNO R4 WiFi and upload the `uno_r4_wifi` environment. The onboard LED should blink and the serial monitor (115200 baud) should print a heartbeat.
+I use the [Arduino IDE](https://www.arduino.cc/en/software).
+
+1. In **Tools → Board → Boards Manager**, install **Arduino UNO R4 Boards**.
+2. Plug in the board with a USB-C **data** cable (a charge-only cable won't show a port), then select **Arduino UNO R4 WiFi** and its port.
+3. Create a new sketch and replace its contents with [`firmware/src/main.cpp`](firmware/src/main.cpp).
+4. Add a new tab named `config.h` and paste in [`firmware/include/config.h`](firmware/include/config.h).
+5. Upload, then open the Serial Monitor at 115200 baud. The onboard LED should blink and a heartbeat should print.
+
+Wi-Fi isn't used yet. When it is, copy `firmware/include/secrets.example.h` to `secrets.h` and fill in your details. **`firmware/include/secrets.h` is git-ignored — never commit real passwords or keys.**
 
 ### Part test programs (Stage 1)
 
-Wire each part using the pin map in [`hardware/wiring/README.md`](hardware/wiring/README.md), then upload its test environment and open the serial monitor:
+Wire each part using the pin map in [`hardware/wiring/README.md`](hardware/wiring/README.md), then follow the same steps with the test file in place of `main.cpp`:
 
-| Environment | Tests | What you should see |
+| File in `firmware/src/tests/` | Tests | What you should see |
 | --- | --- | --- |
-| `test_motors` | TB6612FNG + both motors (wheels off the ground!) | Each wheel ramps up, reverses, then both spin |
-| `test_encoders` | LM393 speed sensors | Counts rise ~20 per wheel turn as you turn wheels by hand |
-| `test_ultrasonic` | HC-SR04 | Distance in cm tracks your hand |
+| [`motor_test.cpp`](firmware/src/tests/motor_test.cpp) | TB6612FNG + both motors (wheels off the ground!) | Each wheel ramps up, reverses, then both spin |
+| [`encoder_test.cpp`](firmware/src/tests/encoder_test.cpp) | LM393 speed sensors | Counts rise ~20 per wheel turn as you turn wheels by hand |
+| [`ultrasonic_test.cpp`](firmware/src/tests/ultrasonic_test.cpp) | HC-SR04 | Distance in cm tracks your hand |
 
-```bash
-pio run -e test_motors -t upload && pio device monitor
-```
+`firmware/platformio.ini` is there for PlatformIO, but it isn't the setup I use now.
 
 ## Security and ethics
 
